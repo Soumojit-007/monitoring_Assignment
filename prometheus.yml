@@ -1,0 +1,34 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Monitor Prometheus itself
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Monitor FastAPI service
+  # 👉 Uncomment the ONE that matches your setup:
+
+  # If running FastAPI outside Docker and Prometheus in Docker on Windows/macOS:
+  # - job_name: "fastapi"
+  #   scrape_interval: 5s
+  #   static_configs:
+  #     - targets: ["host.docker.internal:8000"]
+  #   metrics_path: "/metrics"
+
+  # If running FastAPI outside Docker and Prometheus in Docker on Linux:
+  # - job_name: "fastapi"
+  #   scrape_interval: 5s
+  #   static_configs:
+  #     - targets: ["172.17.0.1:8000"]
+  #   metrics_path: "/metrics"
+
+  # If running FastAPI + Prometheus in the same Docker Compose network:
+  # (use the service name of your FastAPI container, e.g., "web")
+  # - job_name: "fastapi"
+  #   scrape_interval: 5s
+  #   static_configs:
+  #     - targets: ["web:8000"]
+  #   metrics_path: "/metrics"
